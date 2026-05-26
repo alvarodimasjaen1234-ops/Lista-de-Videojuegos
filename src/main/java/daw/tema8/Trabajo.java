@@ -25,8 +25,6 @@ public class Ejemplo1 extends Application {
         stage.show();
     }
 
-    // El main de toda la vida. Solo llama a launch que es el método de Application
-    // que internamente acaba llamando a start().
     public static void main(String[] args) {
         launch(args);
     }
