@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="600.0" prefWidth="980.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="daw.tema8.controlador.VentanaController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+    <children>
+
+        <!-- Título de la ventana -->
+        <Label text="Lista de Videojuegos">
+            <font>
+                <Font name="System Bold" size="22.0" />
+            </font>
+        </Label>
+
+        <Separator />
+
+        <!-- Parte central: a la izquierda el formulario y la tabla, a la derecha el ranking -->
+        <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+            <children>
+
+                <!-- Columna izquierda: formulario + tabla -->
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+
+                        <!-- Formulario para añadir juegos -->
+                        <Label text="Añadir nuevo videojuego">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+
+                        <GridPane hgap="10.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="90.0" prefWidth="90.0" />
+                                <ColumnConstraints hgrow="ALWAYS" prefWidth="180.0" />
+                                <ColumnConstraints minWidth="90.0" prefWidth="90.0" />
+                                <ColumnConstraints hgrow="ALWAYS" prefWidth="180.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                            <children>
+                                <Label text="Título:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtTitulo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Plataforma:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cmbPlataforma" prefWidth="180.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                <Label text="Año:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtAnio" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Género:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbGenero" prefWidth="180.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                <Label text="Nota (0-10):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtNota" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                            </children>
+                        </GridPane>
+
+                        <!-- Botones del formulario -->
+                        <HBox spacing="10.0">
+                            <children>
+                                <Button fx:id="btnAnadir" onAction="#onAnadir" text="Añadir" />
+                                <Button fx:id="btnEliminar" onAction="#onEliminar" text="Eliminar seleccionado" />
+                                <Button fx:id="btnLimpiar" onAction="#onLimpiar" text="Limpiar" />
+                            </children>
+                        </HBox>
+
+                        <Separator />
+
+                        <!-- Filtro por género -->
+                        <Label text="Filtrar por género">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+
+                        <HBox spacing="10.0">
+                            <children>
+                                <ComboBox fx:id="cmbFiltro" prefWidth="180.0" promptText="Elige un género..." />
+                                <Button fx:id="btnFiltrar" onAction="#onFiltrar" text="Filtrar" />
+                                <Button fx:id="btnQuitarFiltro" onAction="#onQuitarFiltro" text="Mostrar todos" />
+                            </children>
+                        </HBox>
+
+                        <!-- Tabla con todos los juegos -->
+                        <Label text="Listado de videojuegos">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+
+                        <TableView fx:id="tablaJuegos" prefHeight="260.0" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colTitulo" prefWidth="180.0" text="Título" />
+                                <TableColumn fx:id="colPlataforma" prefWidth="90.0" text="Plataforma" />
+                                <TableColumn fx:id="colGenero" prefWidth="100.0" text="Género" />
+                                <TableColumn fx:id="colAnio" prefWidth="60.0" text="Año" />
+                                <TableColumn fx:id="colNota" prefWidth="60.0" text="Nota" />
+                            </columns>
+                        </TableView>
+
+                    </children>
+                </VBox>
+
+                <!-- Columna derecha: ranking en ListView -->
+                <VBox prefWidth="280.0" spacing="10.0">
+                    <children>
+                        <Label text="Ranking por nota">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <Label text="(ordenados de mayor a menor)" />
+                        <ListView fx:id="lstRanking" VBox.vgrow="ALWAYS" />
+                    </children>
+                </VBox>
+
+            </children>
+        </HBox>
+
+        <Separator />
+
+        <!-- Parte de abajo: estadísticas -->
+        <HBox spacing="25.0">
+            <children>
+                <Label fx:id="lblTotal" text="Total de juegos: 0" />
+                <Label fx:id="lblMedia" text="Nota media: -" />
+                <Label fx:id="lblMejor" text="Mejor juego: -" />
+            </children>
+        </HBox>
+
+    </children>
+</VBox>
